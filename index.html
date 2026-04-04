@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Conteo de Personas</title>
+  <title>Conteo YOLO</title>
 </head>
 <body>
-    <h1>Personas detectadas:</h1>
-    <h2 id="num">Cargando...</h2>
+  <h1>Personas detectadas:</h1>
+  <h2 id="conteo">Cargando...</h2>
 
-    <script>
-        fetch('personas.txt')
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById('num').innerText = data;
-        });
-    </script>
+  <script>
+    async function actualizar() {
+      try {
+        const res = await fetch("personas.txt?t=" + new Date().getTime());
+        const texto = await res.text();
+        document.getElementById("conteo").innerText = texto;
+      } catch (e) {
+        document.getElementById("conteo").innerText = "Error";
+      }
+    }
+
+    setInterval(actualizar, 2000);
+    actualizar();
+  </script>
 </body>
 </html>
